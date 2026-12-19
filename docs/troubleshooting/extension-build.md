@@ -1,5 +1,7 @@
 # Extension Build Troubleshooting Guide
 
+[← Back to Troubleshooting index](../troubleshooting.md)
+
 Verified failure modes and fixes for the Ancore extension wallet build process.
 
 > **Quick links:** [Chrome Extension Docs](https://developer.chrome.com/docs/extensions/) | [Firefox WebExtensions](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/) | [Vite Troubleshooting](https://vitejs.dev/guide/troubleshooting.html)
