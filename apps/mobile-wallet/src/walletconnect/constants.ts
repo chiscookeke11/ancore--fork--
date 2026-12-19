@@ -38,12 +38,23 @@ export interface WalletKitMetadata {
   };
 }
 
-export const networkToStellarChain = (network: Network): StellarRpcChain => {
-  if (network === 'mainnet') {
-    return StellarRpcChains.PUBLIC;
+/**
+ * Resolve only the public Stellar chains supported by the WalletConnect
+ * Stellar namespace. Futurenet and standalone local networks have no
+ * standardized chain identifiers and must never be advertised as testnet.
+ */
+export const networkToStellarChain = (network: Network): StellarRpcChain | null => {
+  switch (network) {
+    case 'mainnet':
+      return StellarRpcChains.PUBLIC;
+    case 'testnet':
+      return StellarRpcChains.TESTNET;
+    case 'futurenet':
+    case 'local':
+      return null;
+    default:
+      return null;
   }
-
-  return StellarRpcChains.TESTNET;
 };
 
 export const buildStellarAccountId = (chain: StellarRpcChain, publicKey: string): string =>
