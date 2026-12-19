@@ -1,5 +1,7 @@
 # Soroban RPC Simulation Errors Troubleshooting
 
+[← Back to Troubleshooting index](../troubleshooting.md)
+
 This guide covers common errors encountered when simulating Soroban smart account transactions via RPC, with actionable fixes and code examples.
 
 ## Overview
