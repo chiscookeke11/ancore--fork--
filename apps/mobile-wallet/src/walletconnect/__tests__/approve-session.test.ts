@@ -24,17 +24,16 @@ const mockProposal: SessionProposal = {
 };
 
 describe('buildApprovedSessionNamespaces', () => {
-  it('copies proposal namespaces when account context is missing', () => {
-    const namespaces = buildApprovedSessionNamespaces({ proposal: mockProposal });
-
-    expect(namespaces).toEqual({
-      stellar: {
-        accounts: [],
-        methods: ['stellar_signXDR', 'stellar_signAndSubmitXDR'],
-        events: [],
-        chains: [StellarRpcChains.PUBLIC],
-      },
-    });
+  it('rejects proposals when chain or account context is unavailable', () => {
+    expect(() => buildApprovedSessionNamespaces({ proposal: mockProposal })).toThrow(
+      'WalletConnect is unavailable on this network'
+    );
+    expect(() =>
+      buildApprovedSessionNamespaces({
+        proposal: mockProposal,
+        activeChain: StellarRpcChains.PUBLIC,
+      })
+    ).toThrow('WalletConnect is unavailable on this network');
   });
 
   it('includes the active account when chain and account are provided', () => {
