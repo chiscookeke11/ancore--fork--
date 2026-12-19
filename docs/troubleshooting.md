@@ -6,6 +6,14 @@ recovery phrase or private keys, so you can safely reference the code and timest
 > [!WARNING]
 > Never share your 12/24-word recovery phrase, private keys, or wallet password with anyone, including support staff.
 
+## Detailed guides
+
+Use the focused guides below for deeper diagnostics and recovery steps:
+
+- [Error codes](troubleshooting/error-codes.md) — explanations, classifications, and recovery actions for SDK, contract, network, and storage errors.
+- [Extension build](troubleshooting/extension-build.md) — build failures, extension loading, service workers, and development tooling.
+- [Simulation errors](troubleshooting/simulation-errors.md) — Soroban RPC simulation failures, resource limits, footprints, and authorization entries.
+
 ---
 
 ## Quick Reference Index
