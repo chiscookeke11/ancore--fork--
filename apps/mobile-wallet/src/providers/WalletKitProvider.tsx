@@ -170,6 +170,17 @@ export const WalletKitProvider: React.FC<WalletKitProviderProps> = ({
         throw new Error('WalletKit not initialized');
       }
 
+      if (!activeChain || !activeAccount) {
+        await walletKit.rejectSession({
+          id: proposal.id,
+          reason: {
+            code: 5100,
+            message: 'WalletConnect is unavailable on this network. Switch to Stellar Mainnet or Testnet.',
+          },
+        });
+        return;
+      }
+
       if (isDevMockSessionProposal(proposal)) {
         const session = createDevMockSession(activeAccount);
         setDevMockSessions((current) => {
