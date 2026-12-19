@@ -45,7 +45,8 @@ export interface BuildApprovedSessionNamespacesOptions {
 
 /**
  * Build WalletConnect approved namespaces for a Stellar session proposal.
- * Uses `buildApprovedNamespaces` when account + chain are available (production path).
+ * Unsupported networks must not fall back to copying the dApp's requested
+ * namespaces, because doing so can approve a session without a verified chain.
  */
 export const buildApprovedSessionNamespaces = (
   options: BuildApprovedSessionNamespacesOptions
@@ -54,7 +55,9 @@ export const buildApprovedSessionNamespaces = (
   const { requiredNamespaces } = proposal.params;
 
   if (!activeChain || !activeAccount) {
-    return copyProposalNamespaces(requiredNamespaces);
+    throw new Error(
+      'WalletConnect is unavailable on this network. Switch to Stellar Mainnet or Testnet.'
+    );
   }
 
   return buildApprovedNamespaces({
