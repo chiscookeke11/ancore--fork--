@@ -89,7 +89,7 @@ export function MobileAppRoot({ env = DEFAULT_ENV }: { env?: Record<string, stri
     setIsCompromised(isDeviceCompromised());
   }, []);
   useEffect(() => {
-    if (phase !== 'main') {
+    if (phase !== 'main' || !activeChain) {
       setActiveAccount(undefined);
       return;
     }
@@ -165,7 +165,7 @@ export function MobileAppRoot({ env = DEFAULT_ENV }: { env?: Record<string, stri
       projectId={walletConnectProjectId}
       stellarHandlers={stellarHandlers}
       metadata={{ name: bootstrap.environment.appName }}
-      activeChain={activeChain}
+      activeChain={activeChain ?? undefined}
       activeAccount={activeAccount}
     >
       <MobileWalletShell
@@ -186,7 +186,14 @@ export function MobileAppRoot({ env = DEFAULT_ENV }: { env?: Record<string, stri
               account={bootstrap.account}
               accountContractId={bootstrap.sdk.accountContractId}
             />
-            <WalletConnectPanel />
+            {!activeChain ? (
+              <p role="status">
+                WalletConnect is unavailable on the {bootstrap.environment.network} network.
+                Switch to Stellar Mainnet or Testnet to connect a dApp.
+              </p>
+            ) : (
+              <WalletConnectPanel />
+            )}
           </>
         )}
       </MobileWalletShell>
