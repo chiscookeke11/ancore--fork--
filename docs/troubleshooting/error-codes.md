@@ -1,5 +1,7 @@
 # Troubleshooting Guide: Common Error Codes and Recovery Steps
 
+[← Back to Troubleshooting index](../troubleshooting.md)
+
 This comprehensive guide details the error codes across the Ancore SDK (`@ancore/core-sdk`), Account Abstraction contract (`@ancore/account-abstraction`), network layer (`@ancore/stellar`), and secure storage subsystems. It provides root-cause explanations, diagnostic steps, code recipes, and automated recovery strategies.
 
 ---
